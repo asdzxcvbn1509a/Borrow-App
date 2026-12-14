@@ -1,0 +1,81 @@
+/* ไฟล์เดียวที่มีค่าสีของทั้งระบบ (research R12, หลักการ VI)
+   component ใช้ผ่าน utility ของ token เท่านั้น เช่น bg-surface, text-muted, border-border, bg-primary/10
+   ห้ามใช้สีตายตัว สี palette ของ Tailwind หรือ dark: นอกไฟล์นี้ */
+
+@import "tailwindcss";
+
+/* ปิดสีและเงาเริ่มต้นของ Tailwind เพื่อให้ใช้ได้เฉพาะ token ด้านล่าง */
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif;
+}
+
+/* inline ทำให้ utility อ้างตัวแปรตรงๆ จึงสลับค่าตาม prefers-color-scheme ได้ */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --shadow-card: var(--card-shadow);
+}
+
+:root {
+  color-scheme: light dark;
+  --background: #f3f7f7;
+  --surface: #ffffff;
+  --foreground: #102a2a;
+  --muted: #4a6262;
+  --border: #738d8d;
+  --primary: #0f766e;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --card-shadow: 0 1px 2px rgb(16 42 42 / 0.06), 0 4px 16px rgb(16 42 42 / 0.08);
+  --scrim: rgb(16 42 42 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1517;
+    --surface: #132225;
+    --foreground: #e3f0ef;
+    --muted: #9db3b2;
+    --border: #5f7f7f;
+    --primary: #2dd4bf;
+    --success: #4ade80;
+    --danger: #f87171;
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.35);
+    --scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ช่องกรอกใช้ตัวอักษร 16px เพื่อไม่ให้ iOS ซูมเมื่อแตะ (research R13) */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  dialog::backdrop {
+    background-color: var(--scrim);
+  }
+}
